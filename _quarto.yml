@@ -20,6 +20,8 @@ website:
             href: project_3.qmd
           - href: project2.qmd
             text: "Text Analysis"
+          - href: project_4.qmd
+            text: Project 4
 
 format:
   html:
