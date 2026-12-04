@@ -1,0 +1,138 @@
+---
+title: "Traffic Stop Search Rates in Three California Cities"
+---
+
+```{r}
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+)
+```
+
+Introduction:
+For this project, my goal is to see how often traffic stops led to a search in San Fransisco, San Diego, and San Jose. I will compare the cities over the same period of time, and calculate the percentage of stops with a known search outcome that resulted in a search. Then I will look whether those rates rose or fell over time. 
+
+```{sql}
+--| connection: con_traffic
+
+SELECT 'San Diego' AS city, YEAR(`date`) AS stop_year, search_conducted, COUNT(*) AS stop_count
+FROM ca_san_diego_2020_04_01
+GROUP BY stop_year, search_conducted
+
+UNION ALL
+
+SELECT 'San Francisco' AS city, YEAR(`date`) AS stop_year, search_conducted, COUNT(*) AS stop_count
+FROM ca_san_francisco_2020_04_01
+GROUP BY stop_year, search_conducted
+
+UNION ALL
+
+SELECT 'San Jose' AS city, YEAR(`date`) AS stop_year, search_conducted, COUNT(*) AS stop_count
+FROM ca_san_jose_2020_04_01
+GROUP BY stop_year, search_conducted
+
+ORDER BY city, stop_year, search_conducted
+
+```
+
+
+```{sql}
+--| connection: con_traffic
+
+SELECT 'San Diego' AS city, MIN(`date`) AS first_stop, MAX(`date`) AS last_stop
+FROM ca_san_diego_2020_04_01
+
+UNION ALL
+
+SELECT 'San Francisco' AS city, MIN(`date`) AS first_stop, MAX(`date`) AS last_stop
+FROM ca_san_francisco_2020_04_01
+
+UNION ALL
+
+SELECT 'San Jose' AS city, MIN(`date`) AS first_stop, MAX(`date`) AS last_stop
+FROM ca_san_jose_2020_04_01
+```
+
+```{sql}
+--| connection: con_traffic
+--| output.var: annual_rates
+
+SELECT 'San Diego' AS city,
+       YEAR(`date`) AS stop_year,
+       COUNT(*) AS known_stops,
+       SUM(search_conducted) AS searches,
+       ROUND(100.0 * SUM(search_conducted) / COUNT(*), 2) AS search_pct
+FROM ca_san_diego_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
+  AND search_conducted IN ('0', '1')
+GROUP BY stop_year
+
+UNION ALL
+
+SELECT 'San Francisco' AS city,
+       YEAR(`date`) AS stop_year,
+       COUNT(*) AS known_stops,
+       SUM(search_conducted) AS searches,
+       ROUND(100.0 * SUM(search_conducted) / COUNT(*), 2) AS search_pct
+FROM ca_san_francisco_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
+  AND search_conducted IN ('0', '1')
+GROUP BY stop_year
+
+UNION ALL
+
+SELECT 'San Jose' AS city,
+       YEAR(`date`) AS stop_year,
+       COUNT(*) AS known_stops,
+       SUM(search_conducted) AS searches,
+       ROUND(100.0 * SUM(search_conducted) / COUNT(*), 2) AS search_pct
+FROM ca_san_jose_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
+  AND search_conducted IN ('0', '1')
+GROUP BY stop_year
+
+ORDER BY city, stop_year
+
+```
+
+
+```{r}
+library(ggplot2)
+
+ggplot(annual_rates, aes(x = stop_year, y = search_pct, color = city)) +
+  geom_line(aes(group = city)) +
+  geom_point(size = 3) + 
+  scale_x_continuous(breaks = c(2014, 2015)) +
+  expand_limits(y = 0) +
+  labs(
+    title = "2014-2015 Traffic Stop Search Rates by City",
+    x = "Year",
+    y = "Recorded Outcomes of Stops that Lead to a Search (%)",
+    color = "City"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+knitr::kable(
+  annual_rates,
+  col.names = c("City", "Year", "Stops with known search outcome",
+                "Searches", "Search rate (%)"),
+  caption = "2014-2015 Traffic stops and searches by city",
+  digits = 2
+)
+```
+
+In both years San Jose recorded the most searches, even though it has fewer stops with known search outcomes compared to San Diego and San Fransisco. In San Fransisco seraches rose from around 3,800 to around 4,200 even when number of stops with a known search outcome fell.
+
+Conclusion:
+
+The search rate fell in San Diego and San Jose but rose slightly in San Fransisco. San Jose had the highest rate in both years and the largest decrease, from 33.08% to 28.97%. These results only show changes from two years and a longer period of data would help show whether these trends continued or not. 
+
+Source:
+
+I used traffic stop records for San Diego, San Francisco, and San Jose from the [Stanford Open Policing Project](https://openpolicing.stanford.edu/), described by Pierson et al. (2020).
+
