@@ -116,6 +116,8 @@ ggplot(annual_rates, aes(x = stop_year, y = search_pct, color = city)) +
   theme_minimal()
 ```
 
+From 2014 to 2015, the search rate fell in San Diego and San Jose but rose in San Francisco. San Francisco went from a slighly lower search rate than San Diego to higher than San Diego by 2015, while San Jose stayed well above both cities. The chart includes only stops with a known search outcome.
+
 ```{r}
 knitr::kable(
   annual_rates,
