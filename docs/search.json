@@ -11,7 +11,14 @@
     "href": "analysis1.html",
     "title": "Bob’s Burgers Dialogue",
     "section": "",
-    "text": "This TidyTuesday dataset from November 19, 2024 contains diologue data from the show Bob’s Burgers.\n\nlibrary(ggplot2)\n\n  episodes &lt;- read.csv(\"episode_metrics.csv\")\n\n  ggplot(episodes, aes(x = season, y = avg_length, group = season)) +\n    geom_boxplot(fill = \"blue\")+\n    labs(\n      title = \"Dialogue Length Per Bob's Burgers Seasons\",\n      x = \"Seasons\",\n      y= \"Average Characters Per Line\"\n    \n    )\n\n\n\n\n\n\n\n\nIn this plot that compares average diologue lengths among several seasons of Bob’s Burgers each episode contributes one value: its average number of characters per line of diologue. Within the box plot, each line in the middle of the box represents the median. A higher median indicates a longer diologue and vice versa. Boxas that are taller indicate a greater variation of diologue length within a season, and shorter boxes indicate the opposite.\nSources:\nR for Data Science. TidyTuesday: Bob’s Burgers Episodes. November 19, 2024. https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-11-19/readme.md\nPonce, Steven. bobsburgersR: Collection of datasets from the Bob’s Burgers animated sitcom. Original transcript dataset. https://github.com/poncest/bobsburgersR"
+    "text": "I wanted to see whether characters in Bob’s Burgers had longer lines in some seasons than in others. This TidyTuesday dataset from November 19, 2024 has one row per episode. For each episode, I used the average number of characters per line of dialogue. The boxplots compare how those episode averages vary within and across seasons.\nlibrary(ggplot2)\n\n  episodes &lt;- read.csv(\"episode_metrics.csv\")\n\n  ggplot(episodes, aes(x = season, y = avg_length, group = season)) +\n    geom_boxplot(fill = \"blue\")+\n    labs(\n      title = \"Dialogue Length Across Bob's Burgers Seasons\",\n      x = \"Season\",\n      y= \"Average Characters per Line in an Episode\"\n    \n    )\n\n\n\n\nDistribution of episode-average dialogue lengths by season.\nIn this plot that compares average dialogue lengths among several seasons of Bob’s Burgers each episode contributes one value: its average number of characters per line of dialogue. The boxes overlap across many seasons, so episodes from different seasons often had similar average line lengths. Within the box plot, each line in the middle of the box represents the median. A higher median indicates a longer dialogue and vice versa. Boxes that are taller indicate a greater variation of dialogue length within a season, and shorter boxes indicate the opposite."
+  },
+  {
+    "objectID": "analysis1.html#sources",
+    "href": "analysis1.html#sources",
+    "title": "Bob’s Burgers Dialogue",
+    "section": "Sources:",
+    "text": "Sources:\n\nTidyTuesday. (2024, November 19). Bob’s Burgers Episodes. Episode metrics dataset and documentation.\nPonce, S. (n.d.). bobsburgersR [R package]. GitHub. Source of the dialogue transcripts."
   },
   {
     "objectID": "project_changes.html",
@@ -19,6 +26,13 @@
     "title": "Alex Erickson | Data Science",
     "section": "",
     "text": "The changes I made for each project are listed below.\nProject 1: Added an introduction, improved graph labels, and added captions and alt text.\nProject 2: Improved the country filter, expanded the regular-expression analysis, added a data-count plot, and clarified the sources and figure descriptions.\nProject 3: Clarified the permutation process, added code comments and figure descriptions, and explained the analysis’s limitations.\nProject 4: Reorganized the essay with descriptive headings, clarified the discussion of bias and its effects, and added citations.\nProject 5: Added context for the SQL queries, showed the counts behind the search rates, and documented the data sources and limitations.\nWebsite in General: Replaced generic navigation labels (About) with project names and added a README linking to the site."
+  },
+  {
+    "objectID": "project_changes.html#extra-credit-changes",
+    "href": "project_changes.html#extra-credit-changes",
+    "title": "Alex Erickson | Data Science",
+    "section": "Extra Credit Changes:",
+    "text": "Extra Credit Changes:\nResume: Added a resume page with a link to download my PDF resume.\nProject pages: Added separate pages for my projects “The Closing Five” and my Kalshi crypto market bot.\nStart Here feature (My one extra additional change): Added three project cards to the homepage with images and links to The Closing Five, Netflix Story Themes, and my NBA Three-Point Analysis.\nWebsite styling: Updated the site colors, card backgrounds, borders, and image styling to give the portfolio a consistent look."
   },
   {
     "objectID": "index.html",
@@ -32,7 +46,7 @@
     "href": "index.html#start-here",
     "title": "Alex Erickson",
     "section": "Start Here",
-    "text": "Start Here\nIf you’re new to my work, these three projects are a good place to start.\n\n\n\n\n\nScreenshot of The Closing Five lineup simulator\n\n\n\nThe Closing Five\nI built an NBA lineup simulator to explore decisions in the final three minutes of close games.\nOpen the app\n\n\n\n\n\nHeatmap comparing story-theme keyword mentions across countries\n\n\n\nNetflix Story Themes\nI used regular expressions to compare story themes in Netflix descriptions across countries.\nExplore the analysis\n\n\n\n\n\nTwenty-panel NBA lineup comparing observed data with shuffled plots\n\n\n\nNBA Three-Point Analysis\nI used a visual lineup of shuffled plots to compare three-point attempts with points scored.\nExplore the analysis"
+    "text": "Start Here\nIf you’re new to my work, these three projects are a good place to start.\n\n\n\nThe Closing Five\n\nI built an NBA lineup simulator to explore decisions in the final three minutes of close games.\nOpen the app\n\n\n\nNetflix Story Themes\n\nI used regular expressions to compare story themes in Netflix descriptions across countries.\nExplore the analysis\n\n\n\nNBA Three-Point Analysis\n\nI used a visual lineup of shuffled plots to compare three-point attempts with points scored.\nExplore the analysis"
   },
   {
     "objectID": "project_3.html",
@@ -158,7 +172,14 @@
     "href": "analysis2.html",
     "title": "Steam Video Game Popularity",
     "section": "",
-    "text": "A TidyTuesday dataset from March 16, 2021 that contains monthly player activity for games on Steam.\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\ngames &lt;- read.csv(\"games.csv\")\n\ngames_select &lt;- filter(\n  games,\n  year == 2021,\n  month == \"January\",\n  gamename == \"Apex Legends\" |\n    gamename == \"Rust\" |\n    gamename == \"Rocket League\" |\n   gamename == \"Dota 2\" |\n    gamename == \"Team Fortress 2\" |\n    gamename == \"Counter-Strike: Global Offensive\"\n)\n\nggplot(games_select, aes(x = gamename, y = avg)) +\n  geom_bar(stat = \"identity\", fill = \"steelblue\") +\n  labs(\n    title = \"Player Activity on Steam in January 2021\",\n    x = \"Game\",\n    y = \"Average Players\"\n  ) +\n    theme(axis.text.x = element_text(angle = 45, hjust = 1))\n\n\n\n\n\n\n\n\nThis bar chart compares the average concurrent players for six steam games in January 2021 (Counter-Strike: Global Offensive, Dota 2, Team Fortress 2, Rust, Apex Legends, and Rocket League). Counter-Strike: Global Offensive had the highest average of 743,210 concurrent players, followed by Dota 2 with 432,672. Rust averaged 142,117 players while Team Fortress 2, Apex Legends, and Rocket League all had fewer than 100,000 concurrent active players. These results convey a large difference in activity between games withinn the month of January 2021.\nSources:\nR for Data Science. (2021, March 16). TidyTuesday: Video Games and Sliced. Dataset and documentation.\nmichau96. (n.d.). Popularity of games on Steam [Dataset]. Kaggle. Kaggle dataset."
+    "text": "I wanted to see how player activity compared across six Steam games in January 2021. I used the March 16, 2021 TidyTuesday dataset, where each row records activity for one game in one month. The bar chart compares the average number of people playing each game at the same time during January.\nlibrary(dplyr)\nlibrary(ggplot2)\n\ngames &lt;- read.csv(\"games.csv\")\n\ngames_select &lt;- filter(\n  games,\n  year == 2021,\n  month == \"January\",\n  gamename == \"Apex Legends\" |\n    gamename == \"Rust\" |\n    gamename == \"Rocket League\" |\n   gamename == \"Dota 2\" |\n    gamename == \"Team Fortress 2\" |\n    gamename == \"Counter-Strike: Global Offensive\"\n)\n\nggplot(games_select, aes(x = gamename, y = avg)) +\n  geom_bar(stat = \"identity\", fill = \"steelblue\") +\n  labs(\n    title = \"Player Activity on Steam in January 2021\",\n    x = \"Game\",\n    y = \"Average Players\"\n  ) +\n    theme(axis.text.x = element_text(angle = 45, hjust = 1))\n\n\n\n\nAverage concurrent Steam players for six selected games in January 2021.\nThis bar chart compares the average concurrent players for six steam games in January 2021 (Counter-Strike: Global Offensive, Dota 2, Team Fortress 2, Rust, Apex Legends, and Rocket League). Counter-Strike: Global Offensive had the highest average of 743,210 concurrent players, followed by Dota 2 with 432,672. Rust averaged 142,117 players while Team Fortress 2, Apex Legends, and Rocket League all had fewer than 100,000 concurrent active players. These results convey a large difference in activity between games within the month of January 2021."
+  },
+  {
+    "objectID": "analysis2.html#sources",
+    "href": "analysis2.html#sources",
+    "title": "Steam Video Game Popularity",
+    "section": "Sources:",
+    "text": "Sources:\n\nR for Data Science. (2021, March 16). Video Games and Sliced. TidyTuesday. Dataset and documentation.\nmichau96. (n.d.). Popularity of games on Steam. Kaggle. Dataset compiled from Steam Charts.\nSteam Charts. (n.d.). An ongoing analysis of Steam’s concurrent players. Original source of the player counts."
   },
   {
     "objectID": "crypto_bot.html",

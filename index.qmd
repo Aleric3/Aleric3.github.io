@@ -9,32 +9,32 @@ I'm interested in sports analytics and I love collectinng pokemon cards.
 
 If you’re new to my work, these three projects are a good place to start.
 
-::: {.columns}
+::: {.columns .start-here}
 
-::: {.column width="33%"}
-![Screenshot of The Closing Five lineup simulator](media/closing-five-preview.png){width="100%"}
-
+::: {.column}
 ### The Closing Five
+
+<img src="media/closing-five-preview.png" alt="The Closing Five lineup simulator showing a late-game lineup selection screen">
 
 I built an NBA lineup simulator to explore decisions in the final three minutes of close games.
 
 [Open the app](https://theclosingfive.com)
 :::
 
-::: {.column width="33%"}
-![Heatmap comparing story-theme keyword mentions across countries](media/netflix-themes-preview.png){width="100%"}
-
+::: {.column}
 ### Netflix Story Themes
+
+<img src="media/netflix-themes-preview.png" alt="Heatmap comparing story-theme keyword mentions across countries">
 
 I used regular expressions to compare story themes in Netflix descriptions across countries.
 
 [Explore the analysis](project2.qmd)
 :::
 
-::: {.column width="33%"}
-![Twenty-panel NBA lineup comparing observed data with shuffled plots](media/nba-lineup-preview.png){width="100%"}
-
+::: {.column}
 ### NBA Three-Point Analysis
+
+<img src="media/nba-lineup-preview.png" alt="Twenty-panel NBA lineup comparing observed data with shuffled plots">
 
 I used a visual lineup of shuffled plots to compare three-point attempts with points scored.
 

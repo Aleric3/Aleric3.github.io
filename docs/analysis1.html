@@ -366,8 +366,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sources" id="toc-sources" class="nav-link active" data-scroll-target="#sources">Sources:</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -403,7 +409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This TidyTuesday dataset from November 19, 2024 contains diologue data from the show Bob’s Burgers.</p>
+<p>I wanted to see whether characters in Bob’s Burgers had longer lines in some seasons than in others. This TidyTuesday dataset from November 19, 2024 has one row per episode. For each episode, I used the average number of characters per line of dialogue. The boxplots compare how those episode averages vary within and across seasons.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -412,25 +418,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(episodes, <span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> avg_length, <span class="at">group =</span> season)) <span class="sc">+</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"blue"</span>)<span class="sc">+</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">title =</span> <span class="st">"Dialogue Length Per Bob's Burgers Seasons"</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">"Seasons"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span> <span class="st">"Average Characters Per Line"</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">title =</span> <span class="st">"Dialogue Length Across Bob's Burgers Seasons"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">"Season"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span> <span class="st">"Average Characters per Line in an Episode"</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="analysis1_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis1_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Boxplots compare average characters per line across Bob’s Burgers seasons. The middle halves of episode averages overlap across many seasons." width="672"></p>
+<figcaption>Distribution of episode-average dialogue lengths by season.</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>In this plot that compares average diologue lengths among several seasons of Bob’s Burgers each episode contributes one value: its average number of characters per line of diologue. Within the box plot, each line in the middle of the box represents the median. A higher median indicates a longer diologue and vice versa. Boxas that are taller indicate a greater variation of diologue length within a season, and shorter boxes indicate the opposite.</p>
-<p>Sources:</p>
-<p>R for Data Science. <em>TidyTuesday: Bob’s Burgers Episodes</em>. November 19, 2024. https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-11-19/readme.md</p>
-<p>Ponce, Steven. <em>bobsburgersR: Collection of datasets from the Bob’s Burgers animated sitcom</em>. Original transcript dataset. <a href="https://github.com/poncest/bobsburgersR" class="uri">https://github.com/poncest/bobsburgersR</a></p>
+<p>In this plot that compares average dialogue lengths among several seasons of Bob’s Burgers each episode contributes one value: its average number of characters per line of dialogue. The boxes overlap across many seasons, so episodes from different seasons often had similar average line lengths. Within the box plot, each line in the middle of the box represents the median. A higher median indicates a longer dialogue and vice versa. Boxes that are taller indicate a greater variation of dialogue length within a season, and shorter boxes indicate the opposite.</p>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources:</h2>
+<ul>
+<li>TidyTuesday. (2024, November 19). <em>Bob’s Burgers Episodes</em>. <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-11-19/readme.md">Episode metrics dataset and documentation</a>.</li>
+<li>Ponce, S. (n.d.). <em>bobsburgersR</em> [R package]. GitHub. <a href="https://github.com/poncest/bobsburgersR">Source of the dialogue transcripts</a>.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
