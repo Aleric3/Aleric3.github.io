@@ -8,9 +8,11 @@ execute:
   message: false
 ---
 
-This TidyTuesday dataset from November 19, 2024 contains diologue data from the show Bob's Burgers.
+I wanted to see whether characters in Bob’s Burgers had longer lines in some seasons than in others. This TidyTuesday dataset from November 19, 2024 has one row per episode. For each episode, I used the average number of characters per line of dialogue. The boxplots compare how those episode averages vary within and across seasons.
 
 ```{r}
+#| fig-cap: "Distribution of episode-average dialogue lengths by season."
+#| fig-alt: "Boxplots compare average characters per line across Bob’s Burgers seasons. The middle halves of episode averages overlap across many seasons."
 
 library(ggplot2)
 
@@ -19,22 +21,18 @@ library(ggplot2)
   ggplot(episodes, aes(x = season, y = avg_length, group = season)) +
     geom_boxplot(fill = "blue")+
     labs(
-      title = "Dialogue Length Per Bob's Burgers Seasons",
-      x = "Seasons",
-      y= "Average Characters Per Line"
+      title = "Dialogue Length Across Bob's Burgers Seasons",
+      x = "Season",
+      y= "Average Characters per Line in an Episode"
     
     )
 
 ```
 
-In this plot that compares average diologue lengths among several seasons of Bob's Burgers each episode contributes one value: its average number of characters per line of diologue. Within the box plot, each line in the middle of the box represents the median. A higher median indicates a longer diologue and vice versa. Boxas that are taller indicate a greater variation of diologue length within a season, and shorter boxes indicate the opposite. 
+In this plot that compares average dialogue lengths among several seasons of Bob's Burgers each episode contributes one value: its average number of characters per line of dialogue. The boxes overlap across many seasons, so episodes from different seasons often had similar average line lengths. Within the box plot, each line in the middle of the box represents the median. A higher median indicates a longer dialogue and vice versa. Boxes that are taller indicate a greater variation of dialogue length within a season, and shorter boxes indicate the opposite.
 
-Sources:
 
-R for Data Science. *TidyTuesday: Bob’s Burgers Episodes*.
-November 19, 2024. 
-https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-11-19/readme.md
+## Sources:
 
-Ponce, Steven. *bobsburgersR: Collection of datasets from the
-Bob’s Burgers animated sitcom*. Original transcript dataset.
-<https://github.com/poncest/bobsburgersR>
+- TidyTuesday. (2024, November 19). *Bob’s Burgers Episodes*. [Episode metrics dataset and documentation](https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-11-19/readme.md).
+- Ponce, S. (n.d.). *bobsburgersR* [R package]. GitHub. [Source of the dialogue transcripts](https://github.com/poncest/bobsburgersR).

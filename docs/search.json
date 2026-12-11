@@ -4,7 +4,7 @@
     "href": "closing_five.html",
     "title": "The Closing Five",
     "section": "",
-    "text": "I built The Closing Five to explore NBA lineup decisions in the final three minutes of close games. The app lets users compare five-player lineups and simulate how a game might finish.\nOpen The Closing Five\nThe project uses play-by-play data, simulation, and lineup ratings to compare possible closing groups. Its results are estimates, so they depend on the data and assumptions used by the model."
+    "text": "I built The Closing Five to explore NBA lineup decisions in the final three minutes of close games. The app lets users compare five-player lineups and simulate how a game might finish.\nOpen The Closing Five"
   },
   {
     "objectID": "analysis1.html",
@@ -32,7 +32,7 @@
     "href": "index.html#start-here",
     "title": "Alex Erickson",
     "section": "Start Here",
-    "text": "Start Here\nIf you’re new to my work, these three projects are a good place to start.\n\n\n\nThe Closing Five\nI built an NBA lineup simulator to explore decisions in the final three minutes of close games.\nOpen the app\n\n\n\nNetflix Story Themes\nI used regular expressions to compare story themes in Netflix descriptions across countries.\nExplore the analysis\n\n\n\nNBA Three-Point Analysis\nI used a visual lineup of shuffled plots to compare three-point attempts with points scored.\nExplore the analysis"
+    "text": "Start Here\nIf you’re new to my work, these three projects are a good place to start.\n\n\n\n\n\nScreenshot of The Closing Five lineup simulator\n\n\n\nThe Closing Five\nI built an NBA lineup simulator to explore decisions in the final three minutes of close games.\nOpen the app\n\n\n\n\n\nHeatmap comparing story-theme keyword mentions across countries\n\n\n\nNetflix Story Themes\nI used regular expressions to compare story themes in Netflix descriptions across countries.\nExplore the analysis\n\n\n\n\n\nTwenty-panel NBA lineup comparing observed data with shuffled plots\n\n\n\nNBA Three-Point Analysis\nI used a visual lineup of shuffled plots to compare three-point attempts with points scored.\nExplore the analysis"
   },
   {
     "objectID": "project_3.html",
@@ -165,6 +165,6 @@
     "href": "crypto_bot.html",
     "title": "Kalshi Crypto Market Bot",
     "section": "",
-    "text": "I built a Python bot that connects to Kalshi’s API and tests crypto prediction-market strategies. The project gave me experience working with an exchange API and testing an automated trading workflow.\nI’m leaving performance claims out of this description. Add specific details about the markets, data, or testing only if they match what your code actually does.\nView the project on GitHub"
+    "text": "I built a Python bot that connects to Kalshi’s API and tests crypto prediction-market strategies. The project gave me experience working with an exchange API and testing an automated trading workflow.\nView the project on GitHub"
   }
 ]

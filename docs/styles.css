@@ -39,3 +39,29 @@ main.content p {
 main.content {
   display: block !important;
 }
+
+/* Style the Start Here project cards. */
+.columns > .column {
+  padding: 1.25rem;
+  background-color: #f2f7fa;
+  border: 1px solid #d7e4ec;
+  border-radius: 12px;
+}
+
+.columns > .column img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.columns > .column h3 {
+  color: #183b56;
+}
+
+.columns > .column a {
+  color: #176b87;
+  font-weight: 600;
+}
