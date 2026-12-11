@@ -40,40 +40,43 @@ main.content {
   display: block !important;
 }
 
-/* Keep the Start Here project cards even in height and align their links. */
+/* Style the three Start Here cards and keep their images inside them. */
 .start-here {
   align-items: stretch;
   gap: 1.25rem;
 }
 
-.start-here > .column {
+.start-here .column {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 1.25rem;
   background-color: #f2f7fa;
   border: 1px solid #d7e4ec;
   border-radius: 12px;
 }
 
-.start-here > .column img {
+.start-here .column img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 180px;
   object-fit: cover;
   border-radius: 8px;
   margin: 0.5rem 0 1rem;
 }
 
-.start-here > .column p:last-child {
-  margin-top: auto;
-  padding-top: 1rem;
-}
-
-.start-here > .column h3 {
+.start-here .column h3 {
   color: #183b56;
 }
 
-.start-here > .column a {
+.start-here .column a {
   color: #176b87;
   font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .start-here .column img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
