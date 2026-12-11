@@ -27,3 +27,15 @@ a {
   background-color: #176b87;
   border-color: #176b87;
 }
+
+body,
+main.content,
+main.content p {
+  color: #212529 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+main.content {
+  display: block !important;
+}
