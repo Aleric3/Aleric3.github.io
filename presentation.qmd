@@ -55,10 +55,10 @@ I kept attempts fixed, shuffled point totals, and hid the original among 19 shuf
 ## Taking the Idea further
 
 - This project was the catalyst for me wanting to take this mini project from class and investigate it further
-- It made me wonder how else I could use data to explore questions I'm trully passionate about.
+- It made me wonder how else I could use data to explore questions I'm truly passionate about.
 - That led me to build **The Closing Five**, an NBA closing lineup simulator
 
-## The Closing Five
+## The Closing Five {.smaller}
 
 **An NBA closing lineup simulator**
 
@@ -66,7 +66,7 @@ I kept attempts fixed, shuffled point totals, and hid the original among 19 shuf
 - Choose five players and compare possible lineups
 - Simulate the remaining possessions to estimate win probabilities
 
-![](media/closing-five-preview.png){fig-alt="The Closing Five interface showing players available for a closing lineup." height=300px}
+![](media/closing-five-preview.png){fig-alt="The Closing Five interface showing players available for a closing lineup." height=220px}
 
 [Open The Closing Five](https://theclosingfive.com)
 
