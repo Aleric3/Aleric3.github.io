@@ -1,0 +1,90 @@
+---
+title: "Data Science Is Bigger Than R"
+subtitle: "From three-point analysis to The Closing Five"
+author: "Alex Erickson"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+    transition: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## My starting question
+
+**Were NBA teams that attempted more three-pointers also scoring more points?**
+
+- **Data:** 2023–24 NBA regular season
+- **Source:** BoxScore Lab’s team game results, using NBA box score statistics
+- **Each observation:** One team’s stats from one game
+- **Null hypothesis:** No association between three-point attempts and points scored
+
+## What did the original data look like?
+
+![](media/three-point-scatterplot.png){fig-alt="Scatterplot of three-point attempts and points scored in the 2023–24 NBA regular season. Each dot represents one team in one game." height=430px}
+
+Teams with similar numbers of three-point attempts can finish with very different scores.
+
+## Would the pattern stand out?
+
+- Kept each team’s three-point attempts fixed
+- Randomly shuffled point totals across rows
+- Created 19 shuffled plots
+- Placed the original data in a random spot among them
+
+**Could I identify the original plot?**
+
+## Would the pattern stand out?
+
+![](media/nba-lineup-preview.png){fig-alt="Twenty scatterplots comparing three-point attempts with points scored. One contains the original data; the other 19 contain shuffled point totals." height=420px}
+
+I kept attempts fixed, shuffled point totals, and hid the original among 19 shuffled plots.
+
+## What I found
+
+- I guessed **panel 8**, but the original was **panel 1**
+- The original pattern didn’t clearly stand out to me
+- That doesn’t establish that there is no association
+- Shuffling across rows also ignores connections between teams and games
+
+## Taking the Idea further
+
+- This project was the catalyst for me wanting to take this mini project from clas and investigate it further
+- It made me wonder how else I could use data to explore questions I"m trully passionate about.
+- That led me to build **The Closing Five**, an NBA closing lineup simulator
+
+## The Closing Five
+
+**An NBA closing lineup simulator**
+
+- Explore the final three minutes of close games
+- Choose five players and compare possible lineups
+- Simulate the remaining possessions to estimate win probabilities
+
+![](media/closing-five-preview.png){fig-alt="The Closing Five interface showing players available for a closing lineup." height=300px}
+
+[Open The Closing Five](https://theclosingfive.com)
+
+## Data Science Is Bigger Than R
+
+- This class gave me a starting point for exploring questions with data
+- My R project pushed me to keep investigating beyond the assignment
+- Building The Closing Five meant learning new tools while applying the same ideas and thought processes.
+
+**Start with a question, explore the data, and keep building on what you learn.**
+
+## Sources
+
+- Box Score Lab. *Downloads*.  
+  <https://boxscorelab.com/downloads/>
+
+- Erickson, Alex. *NBA Three-Point Analysis*.  
+  <https://aleric3.github.io/project_3.html>
+
+- Erickson, Alex. *The Closing Five*.  
+  <https://theclosingfive.com>

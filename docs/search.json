@@ -84,6 +84,69 @@
     "text": "Sources\n\nStanford Open Policing Project. (n.d.). Standardized police stop data for San Diego, San Francisco, and San Jose [Datasets]. Stanford University. Data and documentation.\nPierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745. Article."
   },
   {
+    "objectID": "presentation.html#my-starting-question",
+    "href": "presentation.html#my-starting-question",
+    "title": "Data Science Is Bigger Than R",
+    "section": "My starting question",
+    "text": "My starting question\nWere NBA teams that attempted more three-pointers also scoring more points?\n\nData: 2023–24 NBA regular season\nSource: BoxScore Lab’s team game results, using NBA box score statistics\nEach observation: One team’s stats from one game\nNull hypothesis: No association between three-point attempts and points scored"
+  },
+  {
+    "objectID": "presentation.html#what-did-the-original-data-look-like",
+    "href": "presentation.html#what-did-the-original-data-look-like",
+    "title": "Data Science Is Bigger Than R",
+    "section": "What did the original data look like?",
+    "text": "What did the original data look like?\n\nTeams with similar numbers of three-point attempts can finish with very different scores."
+  },
+  {
+    "objectID": "presentation.html#would-the-pattern-stand-out",
+    "href": "presentation.html#would-the-pattern-stand-out",
+    "title": "Data Science Is Bigger Than R",
+    "section": "Would the pattern stand out?",
+    "text": "Would the pattern stand out?\n\nKept each team’s three-point attempts fixed\nRandomly shuffled point totals across rows\nCreated 19 shuffled plots\nPlaced the original data in a random spot among them\n\nCould I identify the original plot?"
+  },
+  {
+    "objectID": "presentation.html#would-the-pattern-stand-out-1",
+    "href": "presentation.html#would-the-pattern-stand-out-1",
+    "title": "Data Science Is Bigger Than R",
+    "section": "Would the pattern stand out?",
+    "text": "Would the pattern stand out?\n\nI kept attempts fixed, shuffled point totals, and hid the original among 19 shuffled plots."
+  },
+  {
+    "objectID": "presentation.html#what-i-found",
+    "href": "presentation.html#what-i-found",
+    "title": "Data Science Is Bigger Than R",
+    "section": "What I found",
+    "text": "What I found\n\nI guessed panel 8, but the original was panel 1\nThe original pattern didn’t clearly stand out to me\nThat doesn’t establish that there is no association\nShuffling across rows also ignores connections between teams and games"
+  },
+  {
+    "objectID": "presentation.html#taking-the-idea-further",
+    "href": "presentation.html#taking-the-idea-further",
+    "title": "Data Science Is Bigger Than R",
+    "section": "Taking the Idea further",
+    "text": "Taking the Idea further\n\nThis project was the catalyst for me wanting to take this mini project from clas and investigate it further\nIt made me wonder how else I could use data to explore questions I”m trully passionate about.\nThat led me to build The Closing Five, an NBA closing lineup simulator"
+  },
+  {
+    "objectID": "presentation.html#the-closing-five",
+    "href": "presentation.html#the-closing-five",
+    "title": "Data Science Is Bigger Than R",
+    "section": "The Closing Five",
+    "text": "The Closing Five\nAn NBA closing lineup simulator\n\nExplore the final three minutes of close games\nChoose five players and compare possible lineups\nSimulate the remaining possessions to estimate win probabilities\n\n\nOpen The Closing Five"
+  },
+  {
+    "objectID": "presentation.html#data-science-is-bigger-than-r",
+    "href": "presentation.html#data-science-is-bigger-than-r",
+    "title": "Data Science Is Bigger Than R",
+    "section": "Data Science Is Bigger Than R",
+    "text": "Data Science Is Bigger Than R\n\nThis class gave me a starting point for exploring questions with data\nMy R project pushed me to keep investigating beyond the assignment\nBuilding The Closing Five meant learning new tools while applying the same ideas and thought processes.\n\nStart with a question, explore the data, and keep building on what you learn."
+  },
+  {
+    "objectID": "presentation.html#sources",
+    "href": "presentation.html#sources",
+    "title": "Data Science Is Bigger Than R",
+    "section": "Sources",
+    "text": "Sources\n\nBox Score Lab. Downloads.\nhttps://boxscorelab.com/downloads/\nErickson, Alex. NBA Three-Point Analysis.\nhttps://aleric3.github.io/project_3.html\nErickson, Alex. The Closing Five.\nhttps://theclosingfive.com"
+  },
+  {
     "objectID": "project_4.html",
     "href": "project_4.html",
     "title": "Bias in Amazon’s Hiring Tool",
