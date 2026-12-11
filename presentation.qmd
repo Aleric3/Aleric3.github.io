@@ -54,8 +54,8 @@ I kept attempts fixed, shuffled point totals, and hid the original among 19 shuf
 
 ## Taking the Idea further
 
-- This project was the catalyst for me wanting to take this mini project from clas and investigate it further
-- It made me wonder how else I could use data to explore questions I"m trully passionate about.
+- This project was the catalyst for me wanting to take this mini project from class and investigate it further
+- It made me wonder how else I could use data to explore questions I'm trully passionate about.
 - That led me to build **The Closing Five**, an NBA closing lineup simulator
 
 ## The Closing Five
