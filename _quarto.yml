@@ -3,18 +3,16 @@ project:
   output-dir: docs
 
 website:
-  title: "mywebsite"
+  title: "Alex Erickson | Data Science"
   navbar:
     left:
       - text: Home
         href: index.qmd
-      - text: About
-        href: about.qmd
       - text: Data Viz
         menu:
-          - text: Analysis 1
+          - text: "Bob’s Burgers Dialogue"
             href: analysis1.qmd
-          - text: Analysis 2
+          - text: "Steam Player Activity"
             href: analysis2.qmd
           - text: "Project 3: NBA Three-Point Analysis"
             href: project_3.qmd
