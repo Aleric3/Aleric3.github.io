@@ -12,26 +12,32 @@ con_traffic <- DBI::dbConnect(
 )
 ```
 
-Introduction:
-For this project, my goal is to see how often traffic stops led to a search in San Fransisco, San Diego, and San Jose. I will compare the cities over the same period of time, and calculate the percentage of stops with a known search outcome that resulted in a search. Then I will look whether those rates rose or fell over time. 
+## Introduction:
+For this project, I wanted to see how often traffic stops led to a search in San Francisco, San Diego, and San Jose during 2014 and 2015. Each row in the original data represents one traffic stop. I used stops with a recorded search outcome to calculate the percentage that led to a search, then compared those percentages across cities and years. I used traffic stop records provided by the Stanford Open Policing Project, whose data collection and analysis are described by Pierson et al. (2020).
 
+
+I first counted the stops by city, year, and recorded search outcome. This helped me check how the search outcomes were recorded and how many stops were in each group.
 ```{sql}
 --| connection: con_traffic
+-- Count stops by city, year, and recorded search outcome.
 
 SELECT 'San Diego' AS city, YEAR(`date`) AS stop_year, search_conducted, COUNT(*) AS stop_count
 FROM ca_san_diego_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
 GROUP BY stop_year, search_conducted
 
 UNION ALL
 
 SELECT 'San Francisco' AS city, YEAR(`date`) AS stop_year, search_conducted, COUNT(*) AS stop_count
 FROM ca_san_francisco_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
 GROUP BY stop_year, search_conducted
 
 UNION ALL
 
 SELECT 'San Jose' AS city, YEAR(`date`) AS stop_year, search_conducted, COUNT(*) AS stop_count
 FROM ca_san_jose_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
 GROUP BY stop_year, search_conducted
 
 ORDER BY city, stop_year, search_conducted
@@ -39,27 +45,36 @@ ORDER BY city, stop_year, search_conducted
 ```
 
 
+I then checked the earliest and latest stop dates for each city to see which years were available for comparison.
 ```{sql}
 --| connection: con_traffic
 
+-- Check the date range available for each city.
 SELECT 'San Diego' AS city, MIN(`date`) AS first_stop, MAX(`date`) AS last_stop
 FROM ca_san_diego_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
 
 UNION ALL
 
 SELECT 'San Francisco' AS city, MIN(`date`) AS first_stop, MAX(`date`) AS last_stop
 FROM ca_san_francisco_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
 
 UNION ALL
 
 SELECT 'San Jose' AS city, MIN(`date`) AS first_stop, MAX(`date`) AS last_stop
 FROM ca_san_jose_2020_04_01
+WHERE YEAR(`date`) BETWEEN 2014 AND 2015
 ```
 
+
+For the comparison, I kept stops from 2014 and 2015 where the search outcome was recorded as 0 or 1. I counted those stops and added up the searches for each city and year. Dividing searches by stops with a known outcome and multiplying by 100 gave me the search percentage.
 ```{sql}
 --| connection: con_traffic
 --| output.var: annual_rates
 
+-- Calculate each city's search rate for 2014 and 2015,
+-- using only stops with a recorded search outcome.
 SELECT 'San Diego' AS city,
        YEAR(`date`) AS stop_year,
        COUNT(*) AS known_stops,
@@ -99,7 +114,21 @@ ORDER BY city, stop_year
 ```
 
 
+Before comparing the percentages, I looked at how many stops had a known search outcome in each city. These counts give some context for the rates, since the cities recorded different numbers of stops.
 ```{r}
+knitr::kable(
+  annual_rates,
+  col.names = c("City", "Year", "Stops with known search outcome",
+                "Searches", "Search rate (%)"),
+  caption = "2014-2015 Traffic stops and searches by city",
+  digits = 2
+)
+```
+```{r}
+#| fig-cap: "Percentage of stops with a known search outcome that led to a search in each city during 2014 and 2015."
+#| fig-alt: "Line chart showing San Jose’s search rate falling from 33.08% to 28.97%, San Diego’s falling from 4.92% to 3.77%, and San Francisco’s rising from 4.21% to 4.88%."
+
+# Plot the share of known-outcome stops that led to a search.
 library(ggplot2)
 
 ggplot(annual_rates, aes(x = stop_year, y = search_pct, color = city)) +
@@ -110,7 +139,7 @@ ggplot(annual_rates, aes(x = stop_year, y = search_pct, color = city)) +
   labs(
     title = "2014-2015 Traffic Stop Search Rates by City",
     x = "Year",
-    y = "Recorded Outcomes of Stops that Lead to a Search (%)",
+    y = "Stops with known outcomes that led to a search (%)",
     color = "City"
   ) +
   theme_minimal()
@@ -118,23 +147,14 @@ ggplot(annual_rates, aes(x = stop_year, y = search_pct, color = city)) +
 
 From 2014 to 2015, the search rate fell in San Diego and San Jose but rose in San Francisco. San Francisco went from a slighly lower search rate than San Diego to higher than San Diego by 2015, while San Jose stayed well above both cities. The chart includes only stops with a known search outcome.
 
-```{r}
-knitr::kable(
-  annual_rates,
-  col.names = c("City", "Year", "Stops with known search outcome",
-                "Searches", "Search rate (%)"),
-  caption = "2014-2015 Traffic stops and searches by city",
-  digits = 2
-)
-```
-
-In both years San Jose recorded the most searches, even though it has fewer stops with known search outcomes compared to San Diego and San Fransisco. In San Fransisco seraches rose from around 3,800 to around 4,200 even when number of stops with a known search outcome fell.
+In both years San Jose recorded the most searches, even though it has fewer stops with known search outcomes compared to San Diego and San Fransisco. In San Francisco seraches rose from around 3,800 to around 4,200 even when number of stops with a known search outcome fell.
 
 Conclusion:
 
-The search rate fell in San Diego and San Jose but rose slightly in San Fransisco. San Jose had the highest rate in both years and the largest decrease, from 33.08% to 28.97%. These results only show changes from two years and a longer period of data would help show whether these trends continued or not. 
+The search rate fell in San Diego and San Jose but rose slightly in San Fransisco. San Jose had the highest rate in both years and the largest decrease, from 33.08% to 28.97%. These results only show changes from two years and a longer period of data would help show whether these trends continued or not. These percentages only include stops with a known search outcome. If missing outcomes were more common in one city, that could affect the comparison. The cities could also differ in how they recorded stops and the kinds of stops they made. I would need more information to explain why their search rates were different.
 
-Source:
+## Sources
 
-I used traffic stop records for San Diego, San Francisco, and San Jose from the [Stanford Open Policing Project](https://openpolicing.stanford.edu/), described by Pierson et al. (2020).
+- Stanford Open Policing Project. (n.d.). *Standardized police stop data for San Diego, San Francisco, and San Jose* [Datasets]. Stanford University. [Data and documentation](https://openpolicing.stanford.edu/data/).
+- Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. *Nature Human Behaviour, 4*, 736–745. [Article](https://doi.org/10.1038/s41562-020-0858-1).
 

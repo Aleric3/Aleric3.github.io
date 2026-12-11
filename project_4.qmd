@@ -1,30 +1,38 @@
-Introduction:
+---
+title: "Bias in Amazon’s Hiring Tool"
+author: "Alex Erickson"
+---
+
+## Introduction
 
 In 2014, Amazon started testing a new way to screen applicants for technical jobs. Using machine learning, the tool found patterns in past resume and rate applicants on a one-to-five-star scale. Within a year, Amazon discovered that the ratings favored men (Dastin, 2018). This finding raised an ethical question of: was faster screening worth overlooking qualified applicants based off their gender?
 
-Who was represented in the training data?
+## Who was represented in the training data?
 
-Amazon trained its hiring tool on ten years of past resume, where most of them came from men (Dastin, 2018). Because of this, the resume screener saw more examples of how men wrote about their skills and work experience. However, just because certain words or experiences showed up in s lot of resumes doesnt necesarilly mean they are good indicators that someone would do well at the job. Raghavan et al. (2020) explains that hiring tools should be tested on people who represent the applicants for that role. In Amazon's scenario, this would equate to checking where the tool could recognize the same skills described differently by different applicants.
+Amazon trained its hiring tool on ten years of past resume, where most of them came from men (Dastin, 2018). If past hiring decisions favored men, the tool could learn to associate details on men’s resumes with being a good candidate. The tool ended up lowering scores for resumes that included ‘women’s’ or listed certain women’s colleges (Dastin, 2018). This could cause qualified women to receive lower scores because of details connected to their gender.
 
-How did the tool pick up on gender from resumes?
+## Principle 7: Recognizing and reducing bias
 
-Dastin (2018) reported that Amazon’s tool gave lower scores to resumes that used the word “women’s” and to graduates of women's colleges. For example, if two people had very similar work experience and extra curricular activites, the person that included “women’s" in the description would receive a lower score from the resume screener. Raghavan et al. (2020) explains that models can pick up on gender through key words and details like these. In this scenario, the specific wording could hurt someones score even whe both applicants showed the same attributes.
+Principle 7 asks data teams to recognize and reduce bias in themselves and the data they use (Data Practices, n.d.). Dastin (2018) reported that Amazon’s tool gave lower scores to resumes that used the word “women’s” and to graduates of women's colleges. These details could hurt an applicant’s score even if they had the skills needed for the job. To address this, Amazon could check whether applicants with similar skills received different scores based on details connected to gender. That would go on to help show whether the tool was treating equally qualified applicants fairly. Amazon could test this hypothesis by comparing the socres for applicants with similar skills and check whether details connected to gender still affect their scores or not.
 
-What did Amazon do when it found bias?
+## Principle 6: Changing methods after finding a problem
 
-In Principle 6 of the Data Values and Principles manifesto it says teams should be willing to change their approach when they learn something new. As soon as Amazon learned that certain words were lowering applicants scores, they updated the tool so those would no longer count against them (Dastin, 2018). This was a temporary fix to Amazon's problems, but toher words could still have an affect on the screening results. Raghavan et al. (2020) explains that a hiring tool can be better at judginng skills for one group over another. A solution Amazon could have used to test its fix was to give applicants the same, computer software engineering excersize, grade it independently, and see if people who did equally well still received different resume scores based off gender.
+Principle 6 asks data teams to be open to changing their methods when they learn something new (Data Practices, n.d.). After finding the bias, Amazon changed the tool so those specific terms would no longer lower applicants’ scores (Dastin, 2018). This was a temporary fix to Amazon's problems, but other words could still have an affect on the screening results. Raghavan et al. (2020) explains that a hiring tool can be better at judginng skills for one group over another. A solution Amazon could have used to test its fix would be to test the updated tool on pairs of resumes with the same qualifications, changing only details connected to gender, to see whether the scores changed.
 
-Who got a closer look from recruiters?
+## Principle 9: Considering the effects on applicants
 
-In Principle 9 of the manifesto, it asks data teams to think about how their choices affect people. Dastin (2018) reported that recruiters had been using the resume screener and takig recommendation from it, while Amazon said the opposite. It is very unclear where the rankings affected any hirings at all. Still, Singh and Joachims (2018) explains that where someone ranks based off the score produced by the resume screener can directly affect how much attention they get. If a recruiter only read the first few resumes, someone ranked lower might get passed over even if they are fully qualified. This gives the people who designed the resume tool some say in whose resume gets red, and even influence on the final hiring decision.
+Principle 9 asks data teams to consider how their work affects individuals and society (Data Practices, n.d.). DDastin (2018) reported that recruiters looked at the tool’s recommendations. Amazon said recruiters never used the tool to evaluate candidates, but did not dispute that they looked at its recommendations. It is very unclear where the rankings affected any hirings at all. Still, Singh and Joachims (2018) explains that where someone ranks based off the score produced by the resume screener can directly affect how much attention they get. If a recruiter only looked at the highest-ranked resumes, a qualified applicant with a lower score could get overlooked. For example, someone ranked eleventh could miss out if the recruiter only read the first ten. To me, this means Amazon how the result scores could affect somones chance of getting hired, even when a physical person still made the final call in the hiring process.
 
-Conclusion:
+## Conclusion
 
-Amazon wanted to make it a faster process for recruiters to go through resumes. Most likely this saved company time, however, it also could have made it easier to overlook qualified applicants whose resume included details associated with women. Amazon had full control over what data the tool learned from, how it scored applicants, and their action after finding out it had bias. People applying, had very little control over how the tool read and scored their resumes. To me, that is why this case is important. Its already difficult enough applying for a position at Amazon and its even harder getting hired if you resume gets pushed down the list before anyone reads it.
+Amazon wanted to make it a faster process for recruiters to go through resumes. Amazon wanted to make resume screening faster, but the tool learned patterns that favored male applicants (Dastin, 2018). Amazon had full control over what data the tool learned from, how it scored applicants, and their action after finding out it had bias. People applying, had very little control over how the tool read and scored their resumes. To me, that is why this case matters. A qualified applicant could lose a chance at an interview because of how the tool read their resume.
 
-References
+## References
+
 - Dastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters. Article
 
 - Raghavan, M., Barocas, S., Kleinberg, J., & Levy, K. (2020). Mitigating bias in algorithmic hiring: Evaluating claims and practices. In Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency (pp. 469–481). Association for Computing Machinery. https://doi.org/10.1145/3351095.3372828
 
 - Singh, A., & Joachims, T. (2018). Fairness of exposure in rankings. In Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining (pp. 2219–2228). Association for Computing Machinery. https://doi.org/10.1145/3219819.3220088
+
+- Data Practices. (n.d.). *Manifesto for Data Practices: Data Values and Principles*. [Principles 6, 7, and 9](https://datapractices.org/manifesto/).

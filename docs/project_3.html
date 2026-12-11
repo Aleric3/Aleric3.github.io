@@ -389,9 +389,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>For this project, I am going to use NBA team data from the 23-24 regular season to see if there is a relashionship betweenn 3 Point attempts and points scored. I am going to create a scatterplot of the origial data, then I will create a lineup of plots simulated under the assumption that there is no relation between 3 point attempts and points scored and compare that to my original scatterplot. Usinng a function and map() to generate the null plots, I can then further judge if there is a true relashion.</p>
+<p>For this project, I wanted to see if NBA teams that attempted more threes also tended to score more points. I used data from the 2023–24 regular season. Each row shows one team’s stats from one game, so each game shows up twice, once for each team. I started by making a scatterplot of three-point attempts and total points. Then I shuffled the point totals and made more plots to see if the original pattern stood out.</p>
 <p>Research Question:</p>
-<p>Is there any association between 3 points attempted and points scored inn a game using 2023-2024 NBA data?</p>
+<p>Is there any association between 3 points attempted and points scored in a game using 2023-2024 NBA data?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -403,19 +403,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(nba_plot_data, <span class="fu">aes</span>(<span class="at">x =</span> three_point_attempts, <span class="at">y =</span> points)) <span class="sc">+</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Three Poinnt Attempts and Points per Game in NBA Games"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Three-Point Attempts and Points Scored"</span>,</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Three-Point Attempts"</span>,</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Points Scored in a Game"</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="project_3_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project_3_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Scatterplot with three-point attempts on the horizontal axis and total points on the vertical axis. The dots slope slightly upward, but teams with similar numbers of attempts can finish with very different scores." width="672"></p>
+<figcaption>Three-point attempts and total points in the 2023–24 NBA regular season. Each dot is one team in one game.</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Under the null hypothesis, three-point attempts and points scored are unrelated. To represent this idea, Im keeping the attempt values fixed and shuffled the Points per game (PPG) among the team game rows. Then I will compare these results with the original scatter plot to reveal if there is a real pattern that stands out.</p>
+<p>For the lineup, I kept each team’s three-point attempts in place and shuffled the point totals across rows. Each shuffled plot uses the same attempts and scores as the original plot, but pairs them up differently. I made 19 shuffled plots and put the original plot in a random spot. I wanted to see if I could pick out the original based on the pattern in the dots.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>make_null_data <span class="ot">&lt;-</span> <span class="cf">function</span>(panel_num, data) {</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span></span>
@@ -451,9 +452,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Points scored by that team in the game"</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="project_3_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project_3_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Twenty numbered scatterplots show three-point attempts versus total points. The dots are spread out in each panel, and the panels look similar at first glance." width="672"></p>
+<figcaption>One panel shows the original NBA data, and the other 19 show shuffled point totals. All 20 panels use the same axes.</figcaption>
 </figure>
 </div>
 </div>

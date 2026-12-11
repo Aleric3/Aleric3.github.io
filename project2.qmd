@@ -8,7 +8,7 @@ execute:
   message: false
 ---
 
-How do Netflix story themes differ by country and between movies and TV shows?
+I wanted to see how the themes mentioned in Netflix descriptions vary by production country, and whether romance comes up more often in movies or TV shows. Each row in the TidyTuesday dataset represents one title. I used the production country, title type, and description, and focused on titles with a description and exactly one listed production country among the six I selected. I started by counting how many movies and TV shows were in each group, since a few keyword matches can make a bigger difference in a smaller group.
 
 ```{r}
 library(tidyverse)
@@ -17,18 +17,38 @@ netflix <- read_csv(
   "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-04-20/netflix_titles.csv"
 )
 
+selected_countries <- c(
+  "United States", "India", "United Kingdom",
+  "Japan", "South Korea", "Canada"
+)
+
 netflix_countries <- netflix |>
-  filter(
-    country == "United States" |
-    country == "India" |
-    country == "United Kingdom" |
-    country == "Japan" |
-    country == "South Korea" |
-    country == "Canada"
+  filter(country %in% selected_countries, !is.na(description))
+```
+
+```{r}
+#| fig-cap: "Number of movies and TV shows with a description in each selected production country."
+#| fig-alt: "Grouped horizontal bars compare movie and TV show counts across six production countries. The United States has the most titles."
+
+netflix_countries |>
+  count(country, type) |>
+  ggplot(aes(x = n, y = country, fill = type)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Netflix titles by production country and type",
+    x = "Number of titles with a description",
+    y = "Production country",
+    fill = "Title type"
   )
+```
+
+The U.S. has the most titles in this sample, and some groups, like South Korean movies, are much smaller. I use percentages in the next charts to account for those differences in group size.
+
+```{r}
+#| fig-cap: "Percentage of Netflix descriptions matching each theme’s keywords, grouped by production country."
+#| fig-alt: "Heatmap comparing family, romance, crime, and adventure keywords across six countries. India has the highest share of family matches, South Korea has the highest share of romance matches, and Japan has the highest share of adventure matches."
 
 netflix_themes <- netflix_countries |>
-  filter(!is.na(description)) |>
   mutate(description_c = str_to_lower(description))
 
 
@@ -38,9 +58,9 @@ mutate(
       description_c,
       "\\b(family|families|mother|father|siblings?)\\b"
     ),
-    romance = str_detect(
-      description_c,
-      "\\b(romance|romantic|love|relationships?)\\b"
+   romance = str_detect(
+  description_c,
+  "\\b(romance|romantic|love|relationships?)\\b"
     ),
     crime = str_detect(
       description_c,
@@ -82,7 +102,6 @@ ggplot(t_long, aes(x = theme, y = country, fill = percentage)) +
   ) +
     theme_minimal() +
     theme(plot.title = element_text(face = "bold"))
-
 ```
 
 
@@ -90,6 +109,8 @@ The heatmap above sorts Netflix themes by country (United States, India, Unnited
 
 
 ```{r}
+#| fig-cap: "Percentage of movie and TV show descriptions matching romance keywords, grouped by production country."
+#| fig-alt: "Grouped bar chart for six countries. South Korea has the largest gap, at about 19% for TV shows and 3% for movies. In India, movies have a higher match rate than TV shows."
 
 netflix_themes <- netflix_themes |>
   mutate(
@@ -100,10 +121,8 @@ netflix_themes <- netflix_themes |>
     romance = !is.na(romance_w))
 
 romance_sum <- netflix_themes |>
-    group_by(country, type) |>
-    summarise(percent = mean(romance) * 100, titles = n()) |>
-    mutate(type = fct_relevel(type, "Movie", "TV Show"))
-
+  group_by(country, type) |>
+  summarise(percent = mean(romance) * 100, titles = n(), .groups = "drop")
 
 ggplot(romance_sum, aes(x = country, y = percent, fill = type)) +
     geom_col(position = "dodge") +
@@ -120,14 +139,22 @@ ggplot(romance_sum, aes(x = country, y = percent, fill = type)) +
 
 ```
 
-The boxplot above shows the Romance mentions by country in TV Shows vs Movies. South Korea has the largest difference of romance mentions with romance keywords apearing in the descriptions of 19% of TV Shows but only 3% of movies. India shows the opposite pattern, with romance keyword mentions being about 4% more common in movies then TV shows. This also relates to the heatmap as this data helps show that South Korea's high pecentage in romance keywords is heaviy driven by romance TV shows.
+The grouped bar chart above shows the Romance mentions by country in TV Shows vs Movies. South Korea has the largest difference of romance mentions with romance keywords apearing in the descriptions of 19% of TV Shows but only 3% of movies. India shows the opposite pattern, with romance keyword mentions being about 4.5 percentage points higher in movie descriptions than in TV show descriptions. This also relates to the heatmap as this data helps show that South Korea's high pecentage in romance keywords is heaviy driven by romance TV shows.
 
-Sources:
+The word “love” can show up in descriptions that aren’t about romance. I wanted to see what I’d find by looking for a more specific phrase, like “fall in love,” including different forms of the phrase.
 
-R for Data Science. TidyTuesday: Netflix Shows.
-April 20, 2021.
-https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-04-20/readme.md
+```{r}
+phrase_pattern <- "\\bfall(?:s|ing)?\\s+in\\s+love\\b"
 
-Bansal, Shivam. Netflix Movies and TV Shows. Original dataset, collected from Flixable.
-https://www.kaggle.com/datasets/shivamb/netflix-shows
+netflix_themes |>
+  mutate(matched_phrase = str_extract(description_c, phrase_pattern)) |>
+  filter(!is.na(matched_phrase)) |>
+  count(matched_phrase, sort = TRUE)
+```
 
+“Falls in love” was the most common form, appearing as the first match in 20 descriptions. “Fall in love” and “falling in love” each appeared as the first match in 7 descriptions.
+
+## Sources:
+
+- R for Data Science. (2021, April 20). *Netflix Shows*. TidyTuesday. [Dataset and documentation for `netflix_titles.csv`](https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-04-20/readme.md).
+- Bansal, S. (n.d.). *Netflix Movies and TV Shows* [Dataset]. Kaggle. [Catalog data compiled from Flixable, a third-party Netflix search engine](https://www.kaggle.com/datasets/shivamb/netflix-shows).
