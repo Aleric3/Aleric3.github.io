@@ -357,8 +357,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sources" id="toc-sources" class="nav-link active" data-scroll-target="#sources">Sources:</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -482,9 +488,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
 <span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Heatmap comparing family, romance, crime, and adventure keywords across six countries. India has the highest share of family matches, South Korea has the highest share of romance matches, and Japan has the highest share of adventure matches." width="672"></p>
+<figcaption>Percentage of Netflix descriptions matching each theme’s keywords, grouped by production country.</figcaption>
 </figure>
 </div>
 </div>
@@ -542,11 +549,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>“Falls in love” was the most common form, appearing as the first match in 20 descriptions. “Fall in love” and “falling in love” each appeared as the first match in 7 descriptions.</p>
-<p>Sources:</p>
-<p>R for Data Science. TidyTuesday: Netflix Shows. April 20, 2021. https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-04-20/readme.md</p>
-<p>Bansal, Shivam. Netflix Movies and TV Shows. Original dataset, collected from Flixable. https://www.kaggle.com/datasets/shivamb/netflix-shows</p>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources:</h2>
+<ul>
+<li>R for Data Science. (2021, April 20). <em>Netflix Shows</em>. TidyTuesday. <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2021/2021-04-20/readme.md">Dataset and documentation for <code>netflix_titles.csv</code></a>.</li>
+<li>Bansal, S. (n.d.). <em>Netflix Movies and TV Shows</em> [Dataset]. Kaggle. <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">Catalog data compiled from Flixable, a third-party Netflix search engine</a>.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

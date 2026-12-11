@@ -357,8 +357,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sources" id="toc-sources" class="nav-link active" data-scroll-target="#sources">Sources</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -418,27 +424,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>For the lineup, I kept each team’s three-point attempts in place and shuffled the point totals across rows. Each shuffled plot uses the same attempts and scores as the original plot, but pairs them up differently. I made 19 shuffled plots and put the original plot in a random spot. I wanted to see if I could pick out the original based on the pattern in the dots.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>make_null_data <span class="ot">&lt;-</span> <span class="cf">function</span>(panel_num, data) {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">points =</span> <span class="fu">sample</span>(points), <span class="at">panel =</span> panel_num)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>panel_num <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>obs_panel <span class="ot">&lt;-</span> <span class="fu">sample</span>(panel_num, <span class="at">size =</span> <span class="dv">1</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>null_panel_num <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(panel_num, obs_panel)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>null_panels <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  null_panel_num,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  make_null_data,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> nba_plot_data</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>obs_data <span class="ot">&lt;-</span> nba_plot_data <span class="sc">|&gt;</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">panel =</span> obs_panel)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Shuffle the point totals and label the data with a panel number.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>make_null_data <span class="ot">&lt;-</span> <span class="cf">function</span>(panel_num, data) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">points =</span> <span class="fu">sample</span>(points), <span class="at">panel =</span> panel_num)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Use a fixed seed so the lineup is the same each time I render.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>panel_num <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Randomly choose where the original data will go.</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>obs_panel <span class="ot">&lt;-</span> <span class="fu">sample</span>(panel_num, <span class="at">size =</span> <span class="dv">1</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>null_panel_num <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(panel_num, obs_panel)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Make and combine the 19 shuffled datasets.</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>null_panels <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  null_panel_num,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  make_null_data,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> nba_plot_data</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>lineup_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(null_panels, obs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>obs_data <span class="ot">&lt;-</span> nba_plot_data <span class="sc">|&gt;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">panel =</span> obs_panel)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine the shuffled panels with the original data.</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>lineup_data <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(null_panels, obs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>My make_null_data() function takes a panel number and the team-game data, randomly rearranges the points values, and labels the result with that panel number. I then used map_dfr() to apply this function to 19 panel numbers, whihc gives each panel its own shuffle and combines the reult into one datatset. I then added the unchanged original data in the remaining, randomly chosen panel.</p>
 <p>Each panel shows three-point attempts and points scored for NBA teams in individual games. One of the panels includes the original data while the other 19 contain null data created by shufflinng points scored among rows. I compared the panels to see if there was a real visual difference between the orginal relashionship and the patterns produced by the null hypothesis.</p>
@@ -461,11 +471,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Conclusion:</p>
-<p>I guessed panel 8 but the original data was in panel 1. The orginal scatterplot did not stand out significantly compared to the other 19 plots that were created by the null hypothesis. This visual result does not establish that no association exists; it means this lineup did not give me convincing visual evidence of one. Additionally, my observation is limited to game observations solely from the 2023-24 NBA season.</p>
+<p>I guessed panel 8, but the original data was in panel 1. The original plot looked similar enough to the shuffled plots that I couldn’t pick it out. From this lineup alone, I didn’t see a clear pattern between three-point attempts and points scored.</p>
+<p>This comparison only uses the 2023–24 season. Teams also appear in multiple games, and both teams in a game share things like pace that can affect their stats. Shuffling the point totals across all rows doesn’t account for those connections. Other factors could also explain the pattern, so this analysis can’t tell us whether taking more threes causes a team to score more points.</p>
 <p>Source:</p>
-<p>BoxScore Lab. (2026, November 5). 2023–24 team game results [Dataset]. BoxScore Lab downloads. Original statistics from NBA Stats.</p>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>BoxScore Lab. (n.d.). <em>2023–24 team game results</em> [Dataset]. <a href="https://boxscorelab.com/downloads/">CSV available from the downloads page</a>.</li>
+<li>National Basketball Association. (n.d.). <em>NBA Stats: Team box scores, 2023–24 regular season</em>. <a href="https://www.nba.com/stats/teams/boxscores?Season=2023-24&amp;SeasonType=Regular+Season">Original source of the statistics distributed by BoxScore Lab</a>.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
