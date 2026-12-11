@@ -1,1 +1,29 @@
-/* css styles */
+/* Give the portfolio a consistent, readable look. */
+body {
+  font-family: "Aptos", "Arial", sans-serif;
+  line-height: 1.65;
+}
+
+.navbar {
+  border-bottom: 1px solid #dce5ec;
+}
+
+.navbar-title,
+.navbar .nav-link {
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3 {
+  color: #183b56;
+}
+
+a {
+  color: #176b87;
+}
+
+.btn-primary {
+  background-color: #176b87;
+  border-color: #176b87;
+}

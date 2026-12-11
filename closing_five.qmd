@@ -1,0 +1,9 @@
+---
+title: "The Closing Five"
+---
+
+I built The Closing Five to explore NBA lineup decisions in the final three minutes of close games. The app lets users compare five-player lineups and simulate how a game might finish.
+
+[Open The Closing Five](https://theclosingfive.com){.btn .btn-primary}
+
+The project uses play-by-play data, simulation, and lineup ratings to compare possible closing groups. Its results are estimates, so they depend on the data and assumptions used by the model.

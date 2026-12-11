@@ -1,0 +1,5 @@
+---
+title: "Resume"
+---
+
+[Download my resume](Alex_Erickson_Resume.pdf){.btn .btn-primary}
